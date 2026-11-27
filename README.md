@@ -1,6 +1,6 @@
-# kasir_ryan
+# Projek sederhana kasir Pertama
 
-A new Flutter project.
+framework Flutter/Dart
 
 ## Getting Started
 
