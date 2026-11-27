@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
+import 'forgot_password_dialog.dart';
 
 class LoginScreen extends StatefulWidget {
   final VoidCallback? onLoginAsAdmin;
@@ -31,6 +32,15 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  void _openForgotPasswordDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => ForgotPasswordDialog(
+        initialEmail: _emailController.text.trim(),
+      ),
+    );
+  }
+
   void _handleLogin() {
     setState(() => _errorMessage = null);
 
@@ -41,7 +51,6 @@ class _LoginScreenState extends State<LoginScreen> {
     final email = _emailController.text.trim().toLowerCase();
     final password = _passwordController.text;
 
-    // Pengecekan akun sementara sebelum dihubungkan ke Firebase Auth
     if (email == 'admin@gmail.com' && password == 'admin321') {
       if (widget.onLoginAsAdmin != null) {
         widget.onLoginAsAdmin!();
@@ -280,22 +289,47 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             const SizedBox(height: 14),
 
-            // Switch Keep me logged in
+            // Baris Ingat Sesi & Tombol Lupa Kata Sandi
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Ingat sesi login saya',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      height: 28,
+                      child: Switch.adaptive(
+                        value: _keepMeLoggedIn,
+                        activeTrackColor: AppColors.success,
+                        onChanged: (val) => setState(() => _keepMeLoggedIn = val),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    const Text(
+                      'Ingat sesi',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ),
-                Switch.adaptive(
-                  value: _keepMeLoggedIn,
-                  activeTrackColor: AppColors.success,
-                  onChanged: (val) => setState(() => _keepMeLoggedIn = val),
+                TextButton(
+                  onPressed: _openForgotPasswordDialog,
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: const Text(
+                    'Lupa kata sandi?',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
+                    ),
+                  ),
                 ),
               ],
             ),
